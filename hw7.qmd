@@ -1,16 +1,17 @@
 ---
-title: "Untitled"
+title: "Homework 7 for the BT4BR Class"
+author: "Ksenia Prybylskaya"
 format: html
 editor: visual
 ---
 
 # This is Homework 7 for the BT4BR Class
 
-~*AI\ statement*~
+~*AI statement*~
 
-~*For\ task\ 2.3\ I\ used\ AI\ to\ create\ similar\ pipelines\ and\ chunks\ of\ code\ to\ the\ ones\ I\ have\ written\ myself\ to\ save\ time,\ because\ I\ had\ to\ write\ 12\ of\ them.\ Here's\ the\ prompt:*~
+~*For task 2.3 I used AI to create similar pipelines and chunks of code to the ones I have written myself to save time, because I had to write 12 of them. Here's the prompt:*~
 
-~*"Give\ me\ code\ similar\ to\ this:*~
+~*"Give me code similar to this:*~
 
 ```{r}
 above_mean_setosa_petal_length <- data_with_means_wide |>
@@ -23,7 +24,7 @@ print("Versicolor — Petal Length")
 print(nrow(above_mean_versicolor_petal_length))
 ```
 
-~*Use\ each\ species\ ("setosa",\ "versicolor",\ and\ "virginica")\ and\ each\ of\ the\ following\ columns:\ `MeanPetalWidth`,\ `MeanSepalLength`,\ and\ `MeanSepalWidth`".*~
+~*Use each species ("setosa", "versicolor", and "virginica") and each of the following columns: `MeanPetalWidth`, `MeanSepalLength`, and `MeanSepalWidth`".*~
 
 Firstly, we load the tidyverse's libraries dplyr and tidyr to complete further tasks.
 
