@@ -1,13 +1,31 @@
 ---
-title: "Assignment 7 BT4BR"
-author: "Ksenia Prybylskaya"
+title: "Untitled"
 format: html
 editor: visual
 ---
 
 # This is Homework 7 for the BT4BR Class
 
-Firstly, we load the `tidyverse`'s libraries `dplyr` and `tidyr` to complete further tasks.
+~*AI\ statement*~
+
+~*For\ task\ 2.3\ I\ used\ AI\ to\ create\ similar\ pipelines\ and\ chunks\ of\ code\ to\ the\ ones\ I\ have\ written\ myself\ to\ save\ time,\ because\ I\ had\ to\ write\ 12\ of\ them.\ Here's\ the\ prompt:*~
+
+~*"Give\ me\ code\ similar\ to\ this:*~
+
+```{r}
+above_mean_setosa_petal_length <- data_with_means_wide |>
+  filter(Species == "setosa") |>
+  filter(Petal.Length > MeanPetalLength)
+```
+
+```{r}
+print("Versicolor — Petal Length")
+print(nrow(above_mean_versicolor_petal_length))
+```
+
+~*Use\ each\ species\ ("setosa",\ "versicolor",\ and\ "virginica")\ and\ each\ of\ the\ following\ columns:\ `MeanPetalWidth`,\ `MeanSepalLength`,\ and\ `MeanSepalWidth`".*~
+
+Firstly, we load the tidyverse's libraries dplyr and tidyr to complete further tasks.
 
 ```{r}
 library("tidyverse")
@@ -15,76 +33,217 @@ library("dplyr")
 library("tidyr")
 ```
 
-### Task 1
+# Task 1
 
-1.  Load the `iris` dataset.
+1.  I load the iris dataset.
 
-    ```{r}
-    my_iris_dataset <- iris
-    ```
+```{r}
+my_iris_dataset <- iris
+```
 
-2.  Analyse its contents.
+2.  I analyse its contents.
 
-    ```{r}
-    View(my_iris_dataset)
-    ```
+```{r}
+View(my_iris_dataset)
+```
 
-    We have 5 columns describing petal length, petal width, sepal length, sepal width, and species of an iris.
+We have 5 columns describing petal length, petal width, sepal length, sepal width, and species of an iris.
 
-3.  
+3.  Here I switch to long format.
 
-    ```{r}
-    my_iris_dataset_long <- iris |> mutate(ID = row_number()) |> pivot_longer(cols=-c(Species, ID), names_to = "Traits", values_to = "Size")
-    view(my_iris_dataset_long)
-    ```
+    `mutate(ID = row_number())` - in order to be able to track the changes in my samples and tell them apart I need to add the ID column for my long-format dataset by using the command `mutate()`;
 
-### Task 2
+    `pivot_longer(cols=-c(Species, ID), names_to = "Traits", values_to = "Size")` - transform the format of my table to longer
 
-1.  What is the **mean** **length** and **width** of the **sepal** and **petal** of each species?
+    `-c(Species, ID)` - keep the columns Species and ID unchanged.
 
-    ```{r}
-    meanPL <- my_iris_dataset_long |> filter(Traits == "Petal.Length") |> group_by(Species) |> summarise(MeanPetalLength = mean(Size)) 
+    `names_to = "Traits"` - create a column Traits with the values from the columns' names from the wide-format table.
 
-    meanSL <- my_iris_dataset_long |> filter(Traits == "Sepal.Length") |> group_by(Species) |> summarise(MeanSepalLength = mean(Size)) 
+    `values_to = "Size"` - create a column Size with the values from the columns in step 2.
 
-    meanPW <- my_iris_dataset_long |> filter(Traits == "Petal.Width") |> group_by(Species) |> summarise(MeanPetalWidth = mean(Size)) 
+```{r}
+my_iris_dataset_long <- iris |>
+  mutate(ID = row_number()) |>
+  pivot_longer(cols = -c(Species, ID), names_to = "Traits", values_to = "Size")
 
-    meanSW <- my_iris_dataset_long |> filter(Traits == "Sepal.Width") |> group_by(Species) |> summarise(MeanSepalWidth = mean(Size)) 
+view(my_iris_dataset_long)
+```
 
-    joined_means <- meanPL |> full_join(meanPW) |> full_join(meanSL) |> full_join(meanSW, by="Species")
+# Task 2
 
-    View(joined_means)
-    ```
+### **What is the mean length and width of the sepal and petal of each species?**
 
-    The data about the means for each trait can be found in the table below:
+I create the tables `meanPL`, `meanSL`, `meanPW`, `meanSW` by constructing the similar pipelines using the same logic:
 
-    ```{r}
-    glimpse(joined_means)
-    ```
+`filter(Traits == "Petal.Length")` to filter the long-format iris dataset to include one trait,
 
-2.  What is the **largest** and **widest**,  **petal** and **sepal,**  of **virginica** and **versicolor** species?
+`group_by(Species)` to group the data by species,
 
-    ```{r}
-    largest_petal <- my_iris_dataset_long |> filter(Traits=="Petal.Length", Species != "setosa") |> group_by(Species) |> arrange(desc(Size)) |> pivot_wider(names_from= c(Species, Traits), values_from = Size) 
-    View(largest_petal)
-    head(largest_petal)
+`summarise(MeanPetalLength = mean(Size))` to create a new column containing the mean value for each species.
 
-    widest_petal <- my_iris_dataset_long |> filter(Traits=="Petal.Width", Species != "setosa") |> group_by(Species) |> arrange(desc(Size)) |> pivot_wider(names_from= c(Species, Traits), values_from = Size) 
-    View(widest_petal)
-    head(widest_petal)
+```{r}
+meanPL <- my_iris_dataset_long |>
+  filter(Traits == "Petal.Length") |>
+  group_by(Species) |>
+  summarise(MeanPetalLength = mean(Size))
 
-    largest_sepal <- my_iris_dataset_long |> filter(Traits == "Sepal.Length",
-    Species != "setosa") |> group_by(Species) |> arrange(desc(Size)) |> pivot_wider(names_from = c(Species, Traits), values_from = Size)
-    View(largest_sepal)
-    head(largest_sepal)
+meanSL <- my_iris_dataset_long |>
+  filter(Traits == "Sepal.Length") |>
+  group_by(Species) |>
+  summarise(MeanSepalLength = mean(Size))
 
-    widest_sepal <- my_iris_dataset_long |> filter(Traits == "Sepal.Width", Species != "setosa") |> group_by(Species) |> arrange(desc(Size)) |> pivot_wider(names_from = c(Species, Traits), values_from = Size)
-    View(widest_sepal)
-    head(widest_sepal)
-    ```
+meanPW <- my_iris_dataset_long |>
+  filter(Traits == "Petal.Width") |>
+  group_by(Species) |>
+  summarise(MeanPetalWidth = mean(Size))
 
-3.  For each species, for sepal and petal width and length, how many observations are above the mean?\*
+meanSW <- my_iris_dataset_long |>
+  filter(Traits == "Sepal.Width") |>
+  group_by(Species) |>
+  summarise(MeanSepalWidth = mean(Size))
+```
 
-    ```{r}
+Then, I create a new dataset which combines the mean data for each trait of every species by using `full_join()`. I use it three times in the pipeline, for it takes only two arguments at once, and I have four datasets.
 
-    ```
+```{r}
+joined_means <- meanPL |>
+  full_join(meanPW) |>
+  full_join(meanSL) |>
+  full_join(meanSW, by = "Species")
+
+View(joined_means)
+```
+
+The data about the means for each trait can be found in the table below:
+
+```{r}
+glimpse(joined_means)
+```
+
+### **What is the largest and widest, petal and sepal, of virginica and versicolor species?**
+
+```{r}
+virginica_max <- my_iris_dataset_long |>
+  filter(Species == "virginica") |>
+  group_by(Traits) |>
+  slice_max(Size)
+
+View(virginica_max)
+```
+
+```{r}
+versicolor_max <- my_iris_dataset_long |>
+  filter(Species == "versicolor") |>
+  group_by(Traits) |>
+  slice_max(Size)
+
+View(versicolor_max)
+```
+
+### For each species, for sepal and petal width and length, how many observations are above the mean?
+
+```{r}
+# joined the iris data with the means for each trait from the means table grouped by species
+data_with_means_cols <- my_iris_dataset_long |>
+  left_join(joined_means, by = "Species")
+
+# switched back to the wide format of the `data_with_means_cols` table in order to be able to compare values of each trait with their mean
+data_with_means_wide <- data_with_means_cols |>
+  pivot_wider(names_from = Traits, values_from = Size)
+
+View(data_with_means_wide)
+```
+
+Now, for each trait and species, I create a similar pipeline using the dataset above by changing the variable names accordingly.
+
+First, I select one species. Then, for that species, I filter the rows to keep only those where the trait values meet the condition in the second `filter()` command. Therefore, I have 12 pipelines in total.
+
+```{r}
+above_mean_setosa_petal_length <- data_with_means_wide |>
+  filter(Species == "setosa") |>
+  filter(Petal.Length > MeanPetalLength)
+
+above_mean_setosa_petal_width <- data_with_means_wide |>
+  filter(Species == "setosa") |>
+  filter(Petal.Width > MeanPetalWidth)
+
+above_mean_setosa_sepal_length <- data_with_means_wide |>
+  filter(Species == "setosa") |>
+  filter(Sepal.Length > MeanSepalLength)
+
+above_mean_setosa_sepal_width <- data_with_means_wide |>
+  filter(Species == "setosa") |>
+  filter(Sepal.Width > MeanSepalWidth)
+
+above_mean_versicolor_petal_length <- data_with_means_wide |>
+  filter(Species == "versicolor") |>
+  filter(Petal.Length > MeanPetalLength)
+
+above_mean_versicolor_petal_width <- data_with_means_wide |>
+  filter(Species == "versicolor") |>
+  filter(Petal.Width > MeanPetalWidth)
+
+above_mean_versicolor_sepal_length <- data_with_means_wide |>
+  filter(Species == "versicolor") |>
+  filter(Sepal.Length > MeanSepalLength)
+
+above_mean_versicolor_sepal_width <- data_with_means_wide |>
+  filter(Species == "versicolor") |>
+  filter(Sepal.Width > MeanSepalWidth)
+
+above_mean_virginica_petal_length <- data_with_means_wide |>
+  filter(Species == "virginica") |>
+  filter(Petal.Length > MeanPetalLength)
+
+above_mean_virginica_petal_width <- data_with_means_wide |>
+  filter(Species == "virginica") |>
+  filter(Petal.Width > MeanPetalWidth)
+
+above_mean_virginica_sepal_length <- data_with_means_wide |>
+  filter(Species == "virginica") |>
+  filter(Sepal.Length > MeanSepalLength)
+
+above_mean_virginica_sepal_width <- data_with_means_wide |>
+  filter(Species == "virginica") |>
+  filter(Sepal.Width > MeanSepalWidth)
+```
+
+The results. The number of observations above the mean:
+
+```{r}
+print("Setosa — Petal Length")
+print(nrow(above_mean_setosa_petal_length))
+
+print("Setosa — Petal Width")
+print(nrow(above_mean_setosa_petal_width))
+
+print("Setosa — Sepal Length")
+print(nrow(above_mean_setosa_sepal_length))
+
+print("Setosa — Sepal Width")
+print(nrow(above_mean_setosa_sepal_width))
+
+print("Versicolor — Petal Length")
+print(nrow(above_mean_versicolor_petal_length))
+
+print("Versicolor — Petal Width")
+print(nrow(above_mean_versicolor_petal_width))
+
+print("Versicolor — Sepal Length")
+print(nrow(above_mean_versicolor_sepal_length))
+
+print("Versicolor — Sepal Width")
+print(nrow(above_mean_versicolor_sepal_width))
+
+print("Virginica — Petal Length")
+print(nrow(above_mean_virginica_petal_length))
+
+print("Virginica — Petal Width")
+print(nrow(above_mean_virginica_petal_width))
+
+print("Virginica — Sepal Length")
+print(nrow(above_mean_virginica_sepal_length))
+
+print("Virginica — Sepal Width")
+print(nrow(above_mean_virginica_sepal_width))
+```
