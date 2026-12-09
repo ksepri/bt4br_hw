@@ -2,6 +2,7 @@
 title: "Homework 7 for the BT4BR Class"
 author: "Ksenia Prybylskaya"
 format: html
+embed-resources: true
 editor: visual
 ---
 
@@ -13,16 +14,9 @@ editor: visual
 
 ~*"Give me code similar to this:*~
 
-```{r}
-above_mean_setosa_petal_length <- data_with_means_wide |>
-  filter(Species == "setosa") |>
-  filter(Petal.Length > MeanPetalLength)
-```
+`above_mean_setosa_petal_length <- data_with_means_wide |> filter(Species == "setosa") |> filter(Petal.Length > MeanPetalLength)`
 
-```{r}
-print("Versicolor — Petal Length")
-print(nrow(above_mean_versicolor_petal_length))
-```
+`print("Versicolor — Petal Length") print(nrow(above_mean_versicolor_petal_length))`
 
 ~*Use each species ("setosa", "versicolor", and "virginica") and each of the following columns: `MeanPetalWidth`, `MeanSepalLength`, and `MeanSepalWidth`".*~
 
