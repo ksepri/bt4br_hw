@@ -1,0 +1,203 @@
+---
+title: "Homework Assignment 8 for BT4BR Class"
+author: "Ksenia Prybylskaya"
+format: html
+editor: visual
+---
+
+## This is my Homework Assignment 8 for BT4BR Class
+
+*AI statement: I used AI to help me handle NaN and Inf values, as well as issues related to division by zero. AI also helped me work with the `ggrepel` library to add gene labels to the plot.*
+
+```{r}
+library(tidyverse)
+```
+
+### Research Question: How do gene expression levels differ between the Control and Treated groups? Which genes show the greatest differences in expression?
+
+To investigate these questions, I created an MA plot to visualize differences in gene expression between the two experimental conditions. As a reference for creating and formatting the plot, including assigning colors and labeling selected genes, I used the tutorial “Step by step: recreating a volcano plot in R” (`https://www.r-bloggers.com/2023/06/step-by-step-recreating-a-volcano-plot-in-r/`).
+
+On the OX axis - expression or log2(Expression), on the OY axis - log2(FC), where FC = mean(Treated)/mean(Control).
+
+Genes with the largest absolute log2FC values show the greatest differences in expression between the groups. These genes were highlighted in the plot using labels.
+
+### 1. Prepare the data
+
+I load my data into `tpm_data`. It's a wide formatted list.
+
+```{r}
+tpm_data <- read_csv("./work_files/TPMs_table_100genes.csv")
+View(tpm_data)
+```
+
+My data represent gene expression among the control and treated groups. Each of the groups contain three subgroups.
+
+```{r}
+# switch to the long format
+tpm_data_long <- tpm_data |> pivot_longer(cols = -GeneID, names_to = "Sample", values_to="TPMs")
+View(tpm_data_long)
+```
+
+I separate the Sample column into two new columns - Condition and Replicate.
+
+```{r}
+tpm_data_sep_condition <- tpm_data_long |> separate(col="Sample", into = c("Condition", "Replicate"))
+View(tpm_data_sep_condition)
+```
+
+I need the data on average TPMs for Controls and Treated in each gene separately in order to cound log2Expression and log2FC.
+
+```{r}
+# all means per gene are in separate columns based on the condition
+tpms_with_means <- tpm_data_sep_condition |>
+  group_by(GeneID, Condition) |>
+  summarise(meanTPM = mean(TPMs, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = Condition, values_from = meanTPM, names_prefix = "mean_")
+View(tpms_with_means)
+```
+
+### Prepare the log2foldchange data for the OY axis.
+
+```{r}
+tpms_with_log2foldchange <- tpms_with_means |> mutate(log2FC = log2((mean_Treated)/ (mean_Control)))
+View(tpms_with_log2foldchange)
+```
+
+If you look closer to the data contained in dataset above `tpms_with_log2foldchange`, you'll see that some of the values are Nan, or Inf. So I can't use them for further analysis.
+
+Here I asked AI for help. It proposed me to calculate `log2((mean_Treated + 1) / (mean_Control+1)` instead of `log2((mean_Treated) / (mean_Control)` to avoid division by zero and infinite values and NaNs.
+
+```{r}
+# added new column to the dataset with the log2FC values
+tpms_with_log2foldchange <- tpms_with_means |> mutate(log2FC = log2((mean_Treated + 1) / (mean_Control+1)))
+View(tpms_with_log2foldchange)
+```
+
+### Prepare the log2expression data for the OX axis.
+
+I used the same idea here.
+
+```{r}
+# added new column to the dataset with the log2expression values. Expression here is the average of mean for Controls and Treated TPMs for single gene
+tpms_for_MA_plot <- tpms_with_log2foldchange |> mutate(log2Expression = log2((mean_Control+mean_Treated) / 2) + 1)
+View(tpms_for_MA_plot)
+```
+
+### 2. Plot the data
+
+#### 2.1. A simple dot plot.
+
+Added labels, adjusted the brightness of the dots (alpha parameter) and its shape, font size of the text (theme_bw).
+
+```{r}
+ggplot(tpms_for_MA_plot, aes(x = log2Expression, y = log2FC)) +
+  geom_point(shape = 16, alpha = 0.5) +
+  labs(x = "log2 Mean Expression (TPM)",
+    y = "log2 Fold Change") +
+  theme_bw(9) 
+```
+
+#### 2.2. Added colors to the plot based on the log2FC.
+
+I need to categorize my data based on the condition `mean_Treated > mean_Control` in order to color it properly. The values log2FC that are above zero are labeled as Treated, otherwise - Control, meaning they are higher in these groups.
+
+```{r}
+tpms_for_MA_plot <- tpms_for_MA_plot |>
+  mutate(
+    Condition = case_when(
+      mean_Treated > mean_Control ~ "Treated",
+      mean_Treated < mean_Control ~ "Control",
+      TRUE ~ "No change"))
+View(tpms_for_MA_plot)
+
+ggplot(tpms_for_MA_plot, aes(x = log2Expression, y = log2FC)) +
+  geom_point(aes(colour = Condition), shape = 16, alpha = 0.5) +
+  scale_colour_manual(
+    values = c(
+      "Control" = "#8080ff",
+      "Treated" = "#ff8080",
+      "No change" = "#808080")) +
+  labs(
+    x = "log2 Mean Expression (TPM)",
+    y = "log2 Fold Change"
+  ) +
+  theme_bw(9)
+```
+
+#### 2.3. Emphasized the log2FC = 0 reference line using the dashed pattern.
+
+```{r}
+ggplot(tpms_for_MA_plot, aes(x = log2Expression, y = log2FC)) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey") +
+   geom_point(aes(colour = Condition), shape = 16, alpha = 0.5) +
+  scale_colour_manual(
+    values = c("Control" = "#8080ff", "Treated" = "#ff8080", "No change" = "#808080")) + 
+  labs(
+    x = "log2 Mean Expression (TPM)",
+    y = "log2 Fold Change"
+  ) +
+  theme_bw(9) +
+  theme(legend.position = "none")
+```
+
+#### 2.4. Labeled top 5 genes with the highest TPMs.
+
+Prepare the dataset containing the top five genes with the biggest log2FC.
+
+```{r}
+top_genes <- tpms_for_MA_plot |>
+  arrange(desc(abs(log2FC))) |>
+  slice_head(n = 5)
+```
+
+```{r}
+library(ggrepel)
+```
+
+```{r}
+# added geom_text_repel() method to the previous plot
+ggplot(tpms_for_MA_plot, aes(x = log2Expression, y = log2FC)) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey") +
+   geom_point(aes(colour = Condition),
+             shape = 16, alpha = 0.5)  +
+  geom_text_repel(
+    data = top_genes,
+    aes(label = GeneID),
+    size = 2,
+    max.overlaps = Inf,
+    box.padding = 0.5,
+    point.padding = 0.3
+  )+
+  scale_colour_manual(
+    values = c("Control" = "#8080ff",
+      "Treated" = "#ff8080",
+      "No change" = "#808080")) + 
+  labs(x = "log2 Mean Expression (TPM)",
+    y = "log2 Fold Change") +
+  theme_bw(9)
+```
+
+### 3. Convert the graph into an interactive version using ggplotly()
+
+```{r}
+library(plotly)
+
+# saved the ggplot object to `p` variable
+p <- ggplot(tpms_for_MA_plot, aes(x = log2Expression, y = log2FC)) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey") +
+   geom_point(aes(colour = Condition),
+             shape = 16, alpha = 0.5)  +
+  scale_colour_manual(
+    values = c("Control" = "#8080ff",
+      "Treated" = "#ff8080",
+      "No change" = "#808080")) + 
+  labs(x = "log2 Mean Expression (TPM)",
+    y = "log2 Fold Change") +
+  theme_bw(9)
+
+ggplotly(p)
+```
+
+### The conclusion
+
+The MA plot shows differences in gene expression between the Control and Treated groups, with each point representing one gene. Several genes, including FBgn00000158, FBgn00000299 and FBgn00000071, show higher expression in the Treated group, while FBgn00000181 and FBgn00000117 show higher expression in the Control group. The log2 fold changes were calculated using a pseudocount of 1 to avoid division by zero. Since the original dataset did not contain statistical information, it was not possible to assess statistical significance or identify differentially expressed genes based on significance levels. Therefore, the results should not be interpreted as statistically confirmed differences in gene expression.
