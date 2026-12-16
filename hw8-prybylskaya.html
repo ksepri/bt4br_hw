@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ksenia Prybylskaya">
+
+<title>Homework Assignment 8 for BT4BR Class</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="hw8-prybylskaya_files/libs/clipboard/clipboard.min.js"></script>
+<script src="hw8-prybylskaya_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="hw8-prybylskaya_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="hw8-prybylskaya_files/libs/quarto-html/popper.min.js"></script>
+<script src="hw8-prybylskaya_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="hw8-prybylskaya_files/libs/quarto-html/anchor.min.js"></script>
+<link href="hw8-prybylskaya_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="hw8-prybylskaya_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="hw8-prybylskaya_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="hw8-prybylskaya_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="hw8-prybylskaya_files/libs/bootstrap/bootstrap-bb2af914dbd3a34ffb7ca30bb4f39564.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="hw8-prybylskaya_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="hw8-prybylskaya_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="hw8-prybylskaya_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="hw8-prybylskaya_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="hw8-prybylskaya_files/libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="hw8-prybylskaya_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="hw8-prybylskaya_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="hw8-prybylskaya_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="hw8-prybylskaya_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Homework Assignment 8 for BT4BR Class</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ksenia Prybylskaya </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="this-is-my-homework-assignment-8-for-bt4br-class" class="level2">
+<h2 class="anchored" data-anchor-id="this-is-my-homework-assignment-8-for-bt4br-class">This is my Homework Assignment 8 for BT4BR Class</h2>
+<p><em>AI statement: I used AI to help me handle NaN and Inf values, as well as issues related to division by zero. AI also helped me work with the <code>ggrepel</code> library to add gene labels to the plot.</em></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+</div>
+<section id="research-question-how-do-gene-expression-levels-differ-between-the-control-and-treated-groups-which-genes-show-the-greatest-differences-in-expression" class="level3">
+<h3 class="anchored" data-anchor-id="research-question-how-do-gene-expression-levels-differ-between-the-control-and-treated-groups-which-genes-show-the-greatest-differences-in-expression">Research Question: How do gene expression levels differ between the Control and Treated groups? Which genes show the greatest differences in expression?</h3>
+<p>To investigate these questions, I created an MA plot to visualize differences in gene expression between the two experimental conditions. As a reference for creating and formatting the plot, including assigning colors and labeling selected genes, I used the tutorial “Step by step: recreating a volcano plot in R” (<code>https://www.r-bloggers.com/2023/06/step-by-step-recreating-a-volcano-plot-in-r/</code>).</p>
+<p>On the OX axis - expression or log2(Expression), on the OY axis - log2(FC), where FC = mean(Treated)/mean(Control).</p>
+<p>Genes with the largest absolute log2FC values show the greatest differences in expression between the groups. These genes were highlighted in the plot using labels.</p>
+</section>
+<section id="prepare-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-data">1. Prepare the data</h3>
+<p>I load my data into <code>tpm_data</code>. It’s a wide formatted list.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tpm_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"./work_files/TPMs_table_100genes.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 100 Columns: 7
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): GeneID
+dbl (6): Control_1, Control_2, Control_3, Treated_1, Treated_2, Treated_3
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpm_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>My data represent gene expression among the control and treated groups. Each of the groups contain three subgroups.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># switch to the long format</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>tpm_data_long <span class="ot">&lt;-</span> tpm_data <span class="sc">|&gt;</span> <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>GeneID, <span class="at">names_to =</span> <span class="st">"Sample"</span>, <span class="at">values_to=</span><span class="st">"TPMs"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpm_data_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I separate the Sample column into two new columns - Condition and Replicate.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tpm_data_sep_condition <span class="ot">&lt;-</span> tpm_data_long <span class="sc">|&gt;</span> <span class="fu">separate</span>(<span class="at">col=</span><span class="st">"Sample"</span>, <span class="at">into =</span> <span class="fu">c</span>(<span class="st">"Condition"</span>, <span class="st">"Replicate"</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpm_data_sep_condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I need the data on average TPMs for Controls and Treated in each gene separately in order to cound log2Expression and log2FC.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># all means per gene are in separate columns based on the condition</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tpms_with_means <span class="ot">&lt;-</span> tpm_data_sep_condition <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(GeneID, Condition) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">meanTPM =</span> <span class="fu">mean</span>(TPMs, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Condition, <span class="at">values_from =</span> meanTPM, <span class="at">names_prefix =</span> <span class="st">"mean_"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpms_with_means)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="prepare-the-log2foldchange-data-for-the-oy-axis." class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-log2foldchange-data-for-the-oy-axis.">Prepare the log2foldchange data for the OY axis.</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tpms_with_log2foldchange <span class="ot">&lt;-</span> tpms_with_means <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">log2FC =</span> <span class="fu">log2</span>((mean_Treated)<span class="sc">/</span> (mean_Control)))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpms_with_log2foldchange)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If you look closer to the data contained in dataset above <code>tpms_with_log2foldchange</code>, you’ll see that some of the values are Nan, or Inf. So I can’t use them for further analysis.</p>
+<p>Here I asked AI for help. It proposed me to calculate <code>log2((mean_Treated + 1) / (mean_Control+1)</code> instead of <code>log2((mean_Treated) / (mean_Control)</code> to avoid division by zero and infinite values and NaNs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># added new column to the dataset with the log2FC values</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>tpms_with_log2foldchange <span class="ot">&lt;-</span> tpms_with_means <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">log2FC =</span> <span class="fu">log2</span>((mean_Treated <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (mean_Control<span class="sc">+</span><span class="dv">1</span>)))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpms_with_log2foldchange)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="prepare-the-log2expression-data-for-the-ox-axis." class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-log2expression-data-for-the-ox-axis.">Prepare the log2expression data for the OX axis.</h3>
+<p>I used the same idea here.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># added new column to the dataset with the log2expression values. Expression here is the average of mean for Controls and Treated TPMs for single gene</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>tpms_for_MA_plot <span class="ot">&lt;-</span> tpms_with_log2foldchange <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">log2Expression =</span> <span class="fu">log2</span>((mean_Control<span class="sc">+</span>mean_Treated) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpms_for_MA_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="plot-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="plot-the-data">2. Plot the data</h3>
+<section id="a-simple-dot-plot." class="level4">
+<h4 class="anchored" data-anchor-id="a-simple-dot-plot.">2.1. A simple dot plot.</h4>
+<p>Added labels, adjusted the brightness of the dots (alpha parameter) and its shape, font size of the text (theme_bw).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tpms_for_MA_plot, <span class="fu">aes</span>(<span class="at">x =</span> log2Expression, <span class="at">y =</span> log2FC)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">shape =</span> <span class="dv">16</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log2 Mean Expression (TPM)"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"log2 Fold Change"</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="dv">9</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="hw8-prybylskaya_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="added-colors-to-the-plot-based-on-the-log2fc." class="level4">
+<h4 class="anchored" data-anchor-id="added-colors-to-the-plot-based-on-the-log2fc.">2.2. Added colors to the plot based on the log2FC.</h4>
+<p>I need to categorize my data based on the condition <code>mean_Treated &gt; mean_Control</code> in order to color it properly. The values log2FC that are above zero are labeled as Treated, otherwise - Control, meaning they are higher in these groups.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tpms_for_MA_plot <span class="ot">&lt;-</span> tpms_for_MA_plot <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Condition =</span> <span class="fu">case_when</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>      mean_Treated <span class="sc">&gt;</span> mean_Control <span class="sc">~</span> <span class="st">"Treated"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>      mean_Treated <span class="sc">&lt;</span> mean_Control <span class="sc">~</span> <span class="st">"Control"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"No change"</span>))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(tpms_for_MA_plot)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tpms_for_MA_plot, <span class="fu">aes</span>(<span class="at">x =</span> log2Expression, <span class="at">y =</span> log2FC)) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Condition), <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Control"</span> <span class="ot">=</span> <span class="st">"#8080ff"</span>,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Treated"</span> <span class="ot">=</span> <span class="st">"#ff8080"</span>,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"No change"</span> <span class="ot">=</span> <span class="st">"#808080"</span>)) <span class="sc">+</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"log2 Mean Expression (TPM)"</span>,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"log2 Fold Change"</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="hw8-prybylskaya_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="emphasized-the-log2fc-0-reference-line-using-the-dashed-pattern." class="level4">
+<h4 class="anchored" data-anchor-id="emphasized-the-log2fc-0-reference-line-using-the-dashed-pattern.">2.3. Emphasized the log2FC = 0 reference line using the dashed pattern.</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tpms_for_MA_plot, <span class="fu">aes</span>(<span class="at">x =</span> log2Expression, <span class="at">y =</span> log2FC)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey"</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Condition), <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Control"</span> <span class="ot">=</span> <span class="st">"#8080ff"</span>, <span class="st">"Treated"</span> <span class="ot">=</span> <span class="st">"#ff8080"</span>, <span class="st">"No change"</span> <span class="ot">=</span> <span class="st">"#808080"</span>)) <span class="sc">+</span> </span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"log2 Mean Expression (TPM)"</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"log2 Fold Change"</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="dv">9</span>) <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="hw8-prybylskaya_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="labeled-top-5-genes-with-the-highest-tpms." class="level4">
+<h4 class="anchored" data-anchor-id="labeled-top-5-genes-with-the-highest-tpms.">2.4. Labeled top 5 genes with the highest TPMs.</h4>
+<p>Prepare the dataset containing the top five genes with the biggest log2FC.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>top_genes <span class="ot">&lt;-</span> tpms_for_MA_plot <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(log2FC))) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># added geom_text_repel() method to the previous plot</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tpms_for_MA_plot, <span class="fu">aes</span>(<span class="at">x =</span> log2Expression, <span class="at">y =</span> log2FC)) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey"</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Condition),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>)  <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> top_genes,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> GeneID),</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">2</span>,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">max.overlaps =</span> <span class="cn">Inf</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">box.padding =</span> <span class="fl">0.5</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">point.padding =</span> <span class="fl">0.3</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Control"</span> <span class="ot">=</span> <span class="st">"#8080ff"</span>,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Treated"</span> <span class="ot">=</span> <span class="st">"#ff8080"</span>,</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"No change"</span> <span class="ot">=</span> <span class="st">"#808080"</span>)) <span class="sc">+</span> </span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log2 Mean Expression (TPM)"</span>,</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"log2 Fold Change"</span>) <span class="sc">+</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="hw8-prybylskaya_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="convert-the-graph-into-an-interactive-version-using-ggplotly" class="level3">
+<h3 class="anchored" data-anchor-id="convert-the-graph-into-an-interactive-version-using-ggplotly">3. Convert the graph into an interactive version using ggplotly()</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'plotly'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:ggplot2':
+
+    last_plot</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:stats':
+
+    filter</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:graphics':
+
+    layout</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saved the ggplot object to `p` variable</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(tpms_for_MA_plot, <span class="fu">aes</span>(<span class="at">x =</span> log2Expression, <span class="at">y =</span> log2FC)) <span class="sc">+</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey"</span>) <span class="sc">+</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Condition),</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>)  <span class="sc">+</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Control"</span> <span class="ot">=</span> <span class="st">"#8080ff"</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Treated"</span> <span class="ot">=</span> <span class="st">"#ff8080"</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"No change"</span> <span class="ot">=</span> <span class="st">"#808080"</span>)) <span class="sc">+</span> </span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log2 Mean Expression (TPM)"</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"log2 Fold Change"</span>) <span class="sc">+</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="dv">9</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-2b087d9863c4f102b123" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-2b087d9863c4f102b123">{"x":{"data":[{"x":[-7.1457002721277547,11.133449969118349],"y":[0,0],"text":"yintercept: 0","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(190,190,190,1)","dash":"dash"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[8.3584094580389046,4.3342569322140356,3.8853822627631645,1.333992944255181,1.5723170832123805,0.97048790175722632,8.7833868741570598,3.3060251452951448,5.0113717597937733,-1.2971548598910698,6.4192096147541529,-1.2157483370766928,6.5732107467453202,2.2375543798441218,8.9853376552597926,4.6132923910244372,7.5075434106508192,8.9162827923221464,0.65853396761584948,10.302579503607163,2.7655565123094474,1.7057588111932207,5.6089815801748317,-0.41768190616682999,9.2308648383875074,-3.3640030372158858,-1.5498910447694842,7.9217830253495256,3.6631959497568185,5.589750458833751,1.360913407973978,8.775386729461534,2.8879875055959676,5.7866582140611129,1.893160381574154,0.70936591789225978,-0.64475992807421156,8.9498188774303227],"y":[-1.6082740990649242,-0.56223008799855023,-1.7067141393036076,-1.0813805840152635,-0.30757686132612416,-1.0254098874348059,-0.93324922656658538,-0.50007492332157699,-1.6635196865938058,-0.49254840805763217,-0.0012872507983089302,-0.39457629851843823,-0.80162727349199525,-1.3267207175447671,-0.25462267652839526,-0.0413273257105451,-0.22772737585190234,-2.0988400364510604,-0.40257808058802147,-0.80518728808115625,-0.011761288338065534,-1.4795135202059393,-0.12111202784827564,-0.19634336573446914,-1.7123592149253377,-0.13372883324173271,-0.4238856155947171,-0.18399117395472323,-0.33601489549824909,-0.55429852513112021,-0.074595843194835879,-1.2742222249962618,-0.12333036975809211,-0.21948039365431957,-0.62100079653748685,-0.63506050727100627,-0.099184007177214428,-0.86914566663594428],"text":["log2Expression:  8.3584095<br />log2FC: -1.6082740991<br />Condition: Control","log2Expression:  4.3342569<br />log2FC: -0.5622300880<br />Condition: Control","log2Expression:  3.8853823<br />log2FC: -1.7067141393<br />Condition: Control","log2Expression:  1.3339929<br />log2FC: -1.0813805840<br />Condition: Control","log2Expression:  1.5723171<br />log2FC: -0.3075768613<br />Condition: Control","log2Expression:  0.9704879<br />log2FC: -1.0254098874<br />Condition: Control","log2Expression:  8.7833869<br />log2FC: -0.9332492266<br />Condition: Control","log2Expression:  3.3060251<br />log2FC: -0.5000749233<br />Condition: Control","log2Expression:  5.0113718<br />log2FC: -1.6635196866<br />Condition: Control","log2Expression: -1.2971549<br />log2FC: -0.4925484081<br />Condition: Control","log2Expression:  6.4192096<br />log2FC: -0.0012872508<br />Condition: Control","log2Expression: -1.2157483<br />log2FC: -0.3945762985<br />Condition: Control","log2Expression:  6.5732107<br />log2FC: -0.8016272735<br />Condition: Control","log2Expression:  2.2375544<br />log2FC: -1.3267207175<br />Condition: Control","log2Expression:  8.9853377<br />log2FC: -0.2546226765<br />Condition: Control","log2Expression:  4.6132924<br />log2FC: -0.0413273257<br />Condition: Control","log2Expression:  7.5075434<br />log2FC: -0.2277273759<br />Condition: Control","log2Expression:  8.9162828<br />log2FC: -2.0988400365<br />Condition: Control","log2Expression:  0.6585340<br />log2FC: -0.4025780806<br />Condition: Control","log2Expression: 10.3025795<br />log2FC: -0.8051872881<br />Condition: Control","log2Expression:  2.7655565<br />log2FC: -0.0117612883<br />Condition: Control","log2Expression:  1.7057588<br />log2FC: -1.4795135202<br />Condition: Control","log2Expression:  5.6089816<br />log2FC: -0.1211120278<br />Condition: Control","log2Expression: -0.4176819<br />log2FC: -0.1963433657<br />Condition: Control","log2Expression:  9.2308648<br />log2FC: -1.7123592149<br />Condition: Control","log2Expression: -3.3640030<br />log2FC: -0.1337288332<br />Condition: Control","log2Expression: -1.5498910<br />log2FC: -0.4238856156<br />Condition: Control","log2Expression:  7.9217830<br />log2FC: -0.1839911740<br />Condition: Control","log2Expression:  3.6631959<br />log2FC: -0.3360148955<br />Condition: Control","log2Expression:  5.5897505<br />log2FC: -0.5542985251<br />Condition: Control","log2Expression:  1.3609134<br />log2FC: -0.0745958432<br />Condition: Control","log2Expression:  8.7753867<br />log2FC: -1.2742222250<br />Condition: Control","log2Expression:  2.8879875<br />log2FC: -0.1233303698<br />Condition: Control","log2Expression:  5.7866582<br />log2FC: -0.2194803937<br />Condition: Control","log2Expression:  1.8931604<br />log2FC: -0.6210007965<br />Condition: Control","log2Expression:  0.7093659<br />log2FC: -0.6350605073<br />Condition: Control","log2Expression: -0.6447599<br />log2FC: -0.0991840072<br />Condition: Control","log2Expression:  8.9498189<br />log2FC: -0.8691456666<br />Condition: Control"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(128,128,255,1)","opacity":0.5,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(128,128,255,1)"}},"hoveron":"points","name":"Control","legendgroup":"Control","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[null,null,null,null,null],"y":[0,0,0,0,0],"text":"log2Expression:       -Inf<br />log2FC:  0.0000000000<br />Condition: No change","type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(128,128,128,1)","opacity":0.5,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(128,128,128,1)"}},"hoveron":"points","name":"No change","legendgroup":"No change","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[7.6046603699510689,5.8126121226298606,6.4122652386929087,1.0326336887839271,6.3312520521802256,-0.24638815636340783,1.499053792354085,-2.7403656959309814,9.3736741585302052,4.1499587689105644,-6.3148298066165678,7.6215372254367342,6.7962776541695487,6.889627829887198,7.1808975054620676,8.7450133377474586,5.8772179050283944,4.1649655799841554,9.2454102690032034,7.3804445191553452,4.3260688017193223,9.0865548891239118,6.6591039277090047,6.5310664593391961,-1.9505713942603013,7.1048765391933673,6.5542036187524539,9.6583737944919807,7.1584914665320163,6.2903121799755288,6.8777799615967403,6.4079583630384152,8.6832139915500086,5.5072352940988809,1.9104156605410503,7.9740407311621002,7.0536069321560859,-2.391793137871479,5.5774206644328768,6.3485266743528355,-1.0065042851003811,8.2461064311747965,8.7316983781282573,6.1785268679834466,7.5684147526916057,8.2341379792186231,8.0722371239985211,7.8990955178925226,-1.2778617828188406,7.9599672815448157,4.6523027811213087,7.8141559564252177,8.6391701081063896,7.3883292721471188,9.9397643855525413,7.2412074027015452,5.7897310677272813],"y":[0.90465991081296293,0.24015297088009735,0.379119112175967,1.0062618801613876,0.69335580594502233,0.51694700296579321,0.32829755398310795,0.20119082380955658,0.082790938295221189,0.52375600713863135,0.00054500775111104632,0.29880842610779546,0.083963685189034562,0.22919995636942275,1.0892617063503089,3.8849725676515083,0.43203631812366272,0.7064563560010394,0.35335060817978986,0.29149677265840856,0.060942815742795642,0.65110395258024523,0.79799281005697476,0.81298954122178724,0.33195022391067036,0.1613685587099305,0.49598085799407576,0.15043863413317324,0.031427627393606418,0.34880871252591922,4.0787004830582028,0.62136129944868168,0.021564293620464827,0.66820818283534822,0.09635325603237499,0.4156815056953716,0.4362390759757066,0.25162266538570605,0.35774105762989811,0.59948843831044218,0.051040472239251386,0.59816491378360903,0.69473894173036044,0.23133242693988054,0.094729779485560398,0.39830989951127621,0.54588732541349116,0.36402813293525033,0.49815514389492976,0.58112603013382369,0.13209521952494763,0.48238194207413787,4.0585543671150663,0.27034852747263399,0.069212265672101911,0.83426346019552267,0.47131482425113963],"text":["log2Expression:  7.6046604<br />log2FC:  0.9046599108<br />Condition: Treated","log2Expression:  5.8126121<br />log2FC:  0.2401529709<br />Condition: Treated","log2Expression:  6.4122652<br />log2FC:  0.3791191122<br />Condition: Treated","log2Expression:  1.0326337<br />log2FC:  1.0062618802<br />Condition: Treated","log2Expression:  6.3312521<br />log2FC:  0.6933558059<br />Condition: Treated","log2Expression: -0.2463882<br />log2FC:  0.5169470030<br />Condition: Treated","log2Expression:  1.4990538<br />log2FC:  0.3282975540<br />Condition: Treated","log2Expression: -2.7403657<br />log2FC:  0.2011908238<br />Condition: Treated","log2Expression:  9.3736742<br />log2FC:  0.0827909383<br />Condition: Treated","log2Expression:  4.1499588<br />log2FC:  0.5237560071<br />Condition: Treated","log2Expression: -6.3148298<br />log2FC:  0.0005450078<br />Condition: Treated","log2Expression:  7.6215372<br />log2FC:  0.2988084261<br />Condition: Treated","log2Expression:  6.7962777<br />log2FC:  0.0839636852<br />Condition: Treated","log2Expression:  6.8896278<br />log2FC:  0.2291999564<br />Condition: Treated","log2Expression:  7.1808975<br />log2FC:  1.0892617064<br />Condition: Treated","log2Expression:  8.7450133<br />log2FC:  3.8849725677<br />Condition: Treated","log2Expression:  5.8772179<br />log2FC:  0.4320363181<br />Condition: Treated","log2Expression:  4.1649656<br />log2FC:  0.7064563560<br />Condition: Treated","log2Expression:  9.2454103<br />log2FC:  0.3533506082<br />Condition: Treated","log2Expression:  7.3804445<br />log2FC:  0.2914967727<br />Condition: Treated","log2Expression:  4.3260688<br />log2FC:  0.0609428157<br />Condition: Treated","log2Expression:  9.0865549<br />log2FC:  0.6511039526<br />Condition: Treated","log2Expression:  6.6591039<br />log2FC:  0.7979928101<br />Condition: Treated","log2Expression:  6.5310665<br />log2FC:  0.8129895412<br />Condition: Treated","log2Expression: -1.9505714<br />log2FC:  0.3319502239<br />Condition: Treated","log2Expression:  7.1048765<br />log2FC:  0.1613685587<br />Condition: Treated","log2Expression:  6.5542036<br />log2FC:  0.4959808580<br />Condition: Treated","log2Expression:  9.6583738<br />log2FC:  0.1504386341<br />Condition: Treated","log2Expression:  7.1584915<br />log2FC:  0.0314276274<br />Condition: Treated","log2Expression:  6.2903122<br />log2FC:  0.3488087125<br />Condition: Treated","log2Expression:  6.8777800<br />log2FC:  4.0787004831<br />Condition: Treated","log2Expression:  6.4079584<br />log2FC:  0.6213612994<br />Condition: Treated","log2Expression:  8.6832140<br />log2FC:  0.0215642936<br />Condition: Treated","log2Expression:  5.5072353<br />log2FC:  0.6682081828<br />Condition: Treated","log2Expression:  1.9104157<br />log2FC:  0.0963532560<br />Condition: Treated","log2Expression:  7.9740407<br />log2FC:  0.4156815057<br />Condition: Treated","log2Expression:  7.0536069<br />log2FC:  0.4362390760<br />Condition: Treated","log2Expression: -2.3917931<br />log2FC:  0.2516226654<br />Condition: Treated","log2Expression:  5.5774207<br />log2FC:  0.3577410576<br />Condition: Treated","log2Expression:  6.3485267<br />log2FC:  0.5994884383<br />Condition: Treated","log2Expression: -1.0065043<br />log2FC:  0.0510404722<br />Condition: Treated","log2Expression:  8.2461064<br />log2FC:  0.5981649138<br />Condition: Treated","log2Expression:  8.7316984<br />log2FC:  0.6947389417<br />Condition: Treated","log2Expression:  6.1785269<br />log2FC:  0.2313324269<br />Condition: Treated","log2Expression:  7.5684148<br />log2FC:  0.0947297795<br />Condition: Treated","log2Expression:  8.2341380<br />log2FC:  0.3983098995<br />Condition: Treated","log2Expression:  8.0722371<br />log2FC:  0.5458873254<br />Condition: Treated","log2Expression:  7.8990955<br />log2FC:  0.3640281329<br />Condition: Treated","log2Expression: -1.2778618<br />log2FC:  0.4981551439<br />Condition: Treated","log2Expression:  7.9599673<br />log2FC:  0.5811260301<br />Condition: Treated","log2Expression:  4.6523028<br />log2FC:  0.1320952195<br />Condition: Treated","log2Expression:  7.8141560<br />log2FC:  0.4823819421<br />Condition: Treated","log2Expression:  8.6391701<br />log2FC:  4.0585543671<br />Condition: Treated","log2Expression:  7.3883293<br />log2FC:  0.2703485275<br />Condition: Treated","log2Expression:  9.9397644<br />log2FC:  0.0692122657<br />Condition: Treated","log2Expression:  7.2412074<br />log2FC:  0.8342634602<br />Condition: Treated","log2Expression:  5.7897311<br />log2FC:  0.4713148243<br />Condition: Treated"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(255,128,128,1)","opacity":0.5,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(255,128,128,1)"}},"hoveron":"points","name":"Treated","legendgroup":"Treated","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":21.977584059775843,"r":5.9775840597758414,"b":30.485678704856792,"l":30.485678704856792},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":11.955168119551683},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-7.1457002721277547,11.133449969118349],"tickmode":"array","ticktext":["-5","0","5","10"],"tickvals":[-5,0,5,10],"categoryorder":"array","categoryarray":["-5","0","5","10"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":2.9887920298879207,"tickwidth":0.54341673270689461,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":9.5641344956413459},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.54341673270689461,"zeroline":false,"anchor":"y","title":{"text":"log2 Mean Expression (TPM)","font":{"color":"rgba(0,0,0,1)","family":"","size":11.955168119551683}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-2.4077170624265234,4.3875775090336662],"tickmode":"array","ticktext":["-2","0","2","4"],"tickvals":[-2,0,2,4],"categoryorder":"array","categoryarray":["-2","0","2","4"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":2.9887920298879207,"tickwidth":0.54341673270689483,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":9.5641344956413459},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.54341673270689483,"zeroline":false,"anchor":"x","title":{"text":"log2 Fold Change","font":{"color":"rgba(0,0,0,1)","family":"","size":11.955168119551683}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.54341673270689483,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.5461703650680028,"font":{"color":"rgba(0,0,0,1)","family":"","size":9.5641344956413459},"title":{"text":"Condition","font":{"color":"rgba(0,0,0,1)","family":"","size":11.955168119551683}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"2b6684e2b32":{"yintercept":{},"type":"scatter"},"2b66767139b8":{"x":{},"y":{},"colour":{}}},"cur_data":"2b6684e2b32","visdat":{"2b6684e2b32":["function (y) ","x"],"2b66767139b8":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="the-conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="the-conclusion">The conclusion</h3>
+<p>The MA plot shows differences in gene expression between the Control and Treated groups, with each point representing one gene. Several genes, including FBgn00000158, FBgn00000299 and FBgn00000071, show higher expression in the Treated group, while FBgn00000181 and FBgn00000117 show higher expression in the Control group. The log2 fold changes were calculated using a pseudocount of 1 to avoid division by zero. Since the original dataset did not contain statistical information, it was not possible to assess statistical significance or identify differentially expressed genes based on significance levels. Therefore, the results should not be interpreted as statistically confirmed differences in gene expression.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
